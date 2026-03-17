@@ -44,8 +44,7 @@
 
     .card img {
       width: 100%;
-      height: 200px;
-      object-fit: cover;
+      height: auto;
     }
 
     .card-body {
@@ -115,7 +114,7 @@
         ${{ car.price_per_day }} / kun
       </div>
 
-      <a href="#" class="btn">Band qilish</a>
+      <a href="{% url 'rental_create' car.id %}" class="btn">Band qilish</a>
     </div>
 
   </div>

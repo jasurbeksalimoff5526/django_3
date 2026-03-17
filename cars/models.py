@@ -30,7 +30,7 @@ class Cars(models.Model):
     color = models.CharField(choices=COLOR_CHOICES)
     price_per_day = models.DecimalField(max_digits=20, decimal_places=2)
     available = models.BooleanField(default=True)
-    images = models.ImageField(upload_to="cars/")
+    images = models.ImageField(upload_to="cars/image/")
 
 
     def __str__(self):

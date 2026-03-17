@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Band qilish</title>
+
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f1f5f9;
+      padding: 40px;
+    }
+
+    .form-box {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="form-box">
+
+  <h2>{{ car.brand }} {{ car.model }}</h2>
+
+  <form method="POST">
+    {% csrf_token %}
+
+    <input type="text" name="customer_name" placeholder="Ismingiz" required>
+    <input type="text" name="phone" placeholder="Telefon raqam" required>
+
+    <input type="text" name="pickup_location" placeholder="Qayerdan olasiz?" required>
+    <input type="text" name="dropoff_location" placeholder="Qayerga topshirasiz?" required>
+
+    <label>Boshlanish sana:</label>
+    <input type="date" name="start_date" required>
+
+    <label>Tugash sana:</label>
+    <input type="date" name="end_date" required>
+
+    <button type="submit">Tasdiqlash</button>
+  </form>
+
+</div>
+
+</body>
+</html>

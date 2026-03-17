@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add CAR</title>
+</head>
+<body>
+    <form method="post">
+        {% csrf_token %}
+        <input name="brand" type="text" placeholder="brand"><br>
+        <input name="model" type="text" placeholder="model"><br>
+        <input name="category" type="text" placeholder="category"><br>
+        <input name="color" type="text" placeholder="color"><br>
+        <input name="price_per_day" type="text" placeholder="price_per_day"><br>
+        <input name="available" type="text" placeholder="available"><br>
+        <input name="images" type="text" placeholder="images"><br>
+        <button type="submit">Saqlash</button>
+    </form>
+</body>
+</html>
