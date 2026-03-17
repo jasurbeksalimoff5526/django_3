@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Cars</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #f1f5f9;
+      padding: 30px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #0f172a;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 15px;
+    }
+
+    .car-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 5px;
+    }
+
+    .car-info {
+      font-size: 14px;
+      color: #64748b;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      font-size: 18px;
+      font-weight: bold;
+      color: #16a34a;
+    }
+
+    .btn {
+      display: block;
+      margin-top: 12px;
+      text-align: center;
+      background: #2563eb;
+      color: white;
+      padding: 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #1d4ed8;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<h1>🚗 Mashinalar</h1>
+
+<div class="container">
+
+  {% for car in cars %}
+  <div class="card">
+
+    <!-- RASM -->
+    <img src="{{ car.images.url }}" alt="{{ car.brand }}">
+
+    <div class="card-body">
+      <div class="car-title">
+        {{ car.brand }} {{ car.model }}
+      </div>
+
+      <div class="car-info">
+        Rang: {{ car.color }}
+      </div>
+
+      <div class="price">
+        ${{ car.price_per_day }} / kun
+      </div>
+
+      <a href="#" class="btn">Band qilish</a>
+    </div>
+
+  </div>
+  {% endfor %}
+
+</div>
+
+</body>
+</html>
